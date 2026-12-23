@@ -60,7 +60,7 @@
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 23px/1 var(--display); letter-spacing: -.02em; }
   .brand svg { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); }
   nav .links { margin-left: auto; display: flex; gap: 22px; font-size: 14.5px; }
-  nav .links a { color: var(--soft); text-decoration: none; }
+  nav .links a { color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   nav .links a:hover { color: var(--ink); }
 
   /* --------------------------------------------------------------- the head */
@@ -178,7 +178,7 @@
   <p class="kick">Privacy policy</p>
   <h1>Your journal is <em>yours</em>.</h1>
   <p class="lede">What Calkey collects, why, where it goes, and what it never does. Written to be read, not skimmed past.</p>
-  <div class="meta"><span>Calkey — AI calorie tracker</span><span>Last updated 17 November 2026</span><span>Published by Interludeapps</span></div>
+  <div class="meta"><span>Calkey — AI calorie tracker</span><span>Last updated 23 December 2026</span><span>Published by Interludeapps</span></div>
 
   <div class="glance" aria-label="At a glance">
     <div class="g"><svg aria-hidden="true"><use href="#i-tag"/></svg><b>Never sold</b><span>We do not sell your data. To measure our own ads, Google gets a few app steps, never your meals.</span></div>
@@ -197,7 +197,7 @@
       <li><a href="#not">What we do not do</a></li>
       <li><a href="#notifications">Notifications</a></li>
       <li><a href="#partner">Sharing with a partner</a></li>
-      <li><a href="#waitlist">Our website and the pre-launch waitlist</a></li>
+      <li><a href="#waitlist">Our website and the closed waitlist</a></li>
       <li><a href="#processors">Who else processes your data</a></li>
       <li><a href="#keep">How long we keep it</a></li>
       <li><a href="#delete">Deleting your data</a></li>
@@ -208,6 +208,7 @@
     </ol>
   </aside>
 
+  <main>
   <article>
     <section id="who">
       <h2><span class="n">01</span>Who we are</h2>
@@ -244,7 +245,9 @@
           <div><span class="k">Data</span>The text of a meal you log, or of a fix you type for it, at the moment you send it</div>
           <div><span class="k">Why</span>To work out what you ate and what it contains</div>
           <div><span class="k">Where it goes</span>Sent to Google (Gemini) to be read, and — for foods our own tables do
-          not cover — a short search query derived from it is sent to Exa</div>
+          not cover — a short search query derived from it is sent to Exa, with your
+          install country (the country only, never a location) so the results are
+          for products as sold where you are</div>
         </div>
         <div class="row">
           <div><span class="k">Data</span>The words of a meal, tidied and with <strong>no link to you</strong>,
@@ -427,33 +430,26 @@
     </section>
 
     <section id="waitlist">
-      <h2><span class="n">06</span>Our website and the pre-launch waitlist</h2>
+      <h2><span class="n">06</span>Our website and the closed waitlist</h2>
       <p id="website">When you visit calkey.app, we count the visit with PostHog, in its
       EU region: which page you opened and how long it stayed open, the address of
       the page without any codes in it (except a short tag such as "?ref=instagram"
-      on links we share), the site that sent you, your browser, device type, screen
-      size and language, and, if you join the waitlist, that you did, whether for
-      Android or iPhone. No cookies are set and nothing is saved on your device, so
+      on links we share), the site that sent you, and your browser, device type, screen
+      size and language. No cookies are set and nothing is saved on your device, so
       each visit is counted on its own and is never tied to you, to your email, or
       to an account. Your IP address is not used to locate you and is not stored.
       If your browser sends "Do Not Track" or "Global Privacy Control", nothing is
-      counted at all. The page that confirms your email counts nothing.</p>
-      <p>If you join the waitlist on our website, we store your email address, and
-      if you give them: what you mostly eat, your browser's language setting, the
-      site or link you came from, and whether you voted for an iPhone version. We
-      use them to send you one email when the app is ready for you, to honour the
-      first-month discount promised to everyone on the list, and, in aggregate, to
-      decide which cuisines and countries to support first.</p>
-      <p>When you join, we first send one email with a link, to check the address
-      is yours. Until you tap it you are not on the list and are not counted; if
-      you never tap it, we delete the address 7 days after that email. To stop
-      automated sign-ups we also keep, for at most two days, a count of sign-ups per
-      connection, keyed by a scrambled form of your IP address that changes daily
-      and cannot be turned back into the address.</p>
-      <p>The list is not shared, sold or used for advertising. The page shows only
-      how many people have confirmed. To be removed, write to <a href="mailto:support@calkey.app">support@calkey.app</a>.
-      We delete the whole list within 90 days of the app's public launch, once the
-      launch invites and discounts have gone out.</p>
+      counted at all. The page behind our emails' unsubscribe link counts nothing.</p>
+      <p>Before the app came out, this website had a waitlist. It has closed, and the
+      website no longer asks for your email address. For people who joined it we
+      still hold what they gave us then: their email address and, if they told us,
+      what they mostly eat, their browser's language setting, the site or link they
+      came from, and whether they voted for an iPhone version. We use it only to
+      send the launch invite and honour the first-month discount promised to the
+      list.</p>
+      <p>The list is not shared, sold or used for advertising. We delete the whole
+      list within 90 days of the app's public launch. To be removed sooner, write to
+      <a href="mailto:support@calkey.app">support@calkey.app</a>.</p>
     </section>
 
     <section id="processors">
@@ -468,16 +464,17 @@
         Calkey talking to our server came from Google Play, and Health Connect on
         your phone, if you switch it on, for water only.</li>
         <li><strong>Supabase</strong>The database and server that hold your
-        backup, and the waitlist.</li>
+        backup, and the closed waitlist until it is deleted.</li>
         <li><strong>PostHog</strong>Receives the anonymous usage statistics
         described above, if "Share usage statistics" is on, and the anonymous visit
         counts from our website. It never receives your meals, figures, email or
         identity.</li>
         <li><strong>Exa</strong>Web search, for foods our tables do not cover. It
-        receives a search query derived from your meal text, not your identity.</li>
+        receives a search query derived from your meal text and your install
+        country, not your identity.</li>
         <li><strong>Resend</strong>Delivers the messages you send us from the app
-        to our support inbox, our replies from support@calkey.app, and the
-        waitlist's confirmation email and launch invite, and the account emails
+        to our support inbox, our replies from support@calkey.app, the
+        waitlist's launch invite, and the account emails
         described under <a href="#email">Notifications</a>. It receives the message, your email address and,
         for messages from the app, the app details listed above.</li>
         <li><strong>ImprovMX</strong>Forwards email you send to an
@@ -551,6 +548,7 @@
       </div>
     </section>
   </article>
+  </main>
 </div>
 
 <footer><div class="wrap">

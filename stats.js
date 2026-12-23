@@ -20,34 +20,38 @@
       return u.toString();
     } catch (e) { return null; }
   }
-  // PostHog's own loader snippet: a stub that queues calls until array.js arrives.
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init(KEY, {
-    api_host: "https://eu.i.posthog.com",
-    persistence: "memory",
-    person_profiles: "never",
-    autocapture: false,
-    capture_pageview: true,
-    capture_pageleave: true,
-    capture_dead_clicks: false,
-    capture_heatmaps: false,
-    capture_performance: false,
-    disable_session_recording: true,
-    disable_surveys: true,
-    advanced_disable_feature_flags: true,
-    disable_external_dependency_loading: true,
-    before_send: function (ev) {
-      var p = ev && ev.properties;
-      if (p) for (var k in p) if (typeof p[k] === "string") p[k] = clean(p[k]);
-      var s = ev && ev.$set_once;
-      if (s) for (var j in s) if (typeof s[j] === "string") s[j] = clean(s[j]);
-      return ev;
-    }
-  });
-  posthog.register({ $geoip_disable: true, site: location.host });
-})();
+  // PostHog's slim build, kept on this site as ph.js: half the size of the full one
+  // and no script from another server. How to rebuild it is in README.md.
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = new URL("ph.js", document.currentScript.src).href;
+  s.onload = start;
+  document.head.appendChild(s);
 
-// The page's own moments, sent only if the script above loaded. Never an email.
-window.calkeyStat = function (name, props) {
-  try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {}
-};
+  function start() {
+    if (!window.posthog) return;
+    posthog.init(KEY, {
+      api_host: "https://eu.i.posthog.com",
+      persistence: "memory",
+      person_profiles: "never",
+      autocapture: false,
+      capture_pageview: true,
+      capture_pageleave: true,
+      capture_dead_clicks: false,
+      capture_heatmaps: false,
+      capture_performance: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      advanced_disable_feature_flags: true,
+      disable_external_dependency_loading: true,
+      before_send: function (ev) {
+        var p = ev && ev.properties;
+        if (p) for (var k in p) if (typeof p[k] === "string") p[k] = clean(p[k]);
+        var s = ev && ev.$set_once;
+        if (s) for (var j in s) if (typeof s[j] === "string") s[j] = clean(s[j]);
+        return ev;
+      }
+    });
+    posthog.register({ $geoip_disable: true, site: location.host });
+  }
+})();
